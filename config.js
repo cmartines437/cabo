@@ -16,6 +16,12 @@
 
 window.SITE = {
 
+  /* ---------- SITE PASSWORD ----------
+     Guests type this once per device to open the site (capital letters don't matter).
+     Change it here anytime — everyone will be asked for the new one.
+     Leave it as "" to turn the password screen off. */
+  sitePassword: "kirstin2027",
+
   /* ---------- THE TRIP ---------- */
   trip: {
     title: "Cabo, Babes.",
