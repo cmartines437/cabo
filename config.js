@@ -33,7 +33,7 @@ window.SITE = {
      Paste the others in once you have them (see the setup guide). */
   links: {
     vrbo: "https://vrbo.onelink.me/ItNz/pgfxxpi2",
-    survey: "https://docs.google.com/forms/d/e/1FAIpQLSe9ttVjkvD4ioKbBfbSVOXZwcIU0T8JCvdsGG0isv0w8UIyh",
+    survey: "https://docs.google.com/forms/d/e/1FAIpQLSe9ttVjkvD4ioKbBfbSVOXZwcIU0T8JCvdsGG0isv0w8UIyhA/viewform",
     googleFlights: "https://www.google.com/travel/flights",
     destinationMap: "https://www.google.com/maps/search/San+Jose+del+Cabo+Mexico/",
 
@@ -87,7 +87,7 @@ window.SITE = {
           description: "Boat day, spa or something adventurous — survey results will decide.",
           location: "To be announced", mapUrl: "", bookingUrl: "" },
         { name: "Bachelorette dinner & night out", start: "", end: "", status: "tentative",
-          description: "Dress code and theme to be announced.",
+          description: "Theme to be announced.",
           location: "To be announced", mapUrl: "", bookingUrl: "" }
       ]
     },
@@ -166,9 +166,8 @@ window.SITE = {
     { title: "General", items: ["Pajamas & loungewear", "Workout clothes (optional)", "Reusable water bottle", "A small gift or card for Kirstin (optional)"] }
   ],
   outfitNotes: [
-    { title: "Days", note: "Breezy linen, swimwear and sandals. Think beach club, not beach volleyball." },
-    { title: "Evenings", note: "Elevated resort wear — think linen, silk and your favorite going-out look." },
-    { title: "Theme nights", note: "Dress codes to be announced. We’ll post them here." }
+    { title: "Wear what you love", note: "Anyone can wear anything they want, any time — whatever makes you feel comfortable, confident and ready to have fun." },
+    { title: "Theme nights", note: "Themes are just for fun. Join in however you like (or not at all) — we’ll post them here." }
   ],
 
   /* ---------- TRAVEL INFO ---------- */
