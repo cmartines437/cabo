@@ -246,12 +246,24 @@ footer nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
 footer p{font-size:13px;opacity:.65;margin:0}
 .err{max-width:640px;margin:60px auto;padding:28px;border:1px dashed var(--terra);border-radius:6px;background:#fff}
 
+/* password screen */
+body.locked .top,body.locked main,body.locked footer{display:none}
+.gate[hidden]{display:none}
+.gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
+.gate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,24,18,.25),rgba(32,24,18,.7))}
+.gate>form{position:relative;z-index:1;width:min(100%,420px)}
+.gate .eyebrow{font:italic 500 24px/1.2 var(--serif);margin:0 0 6px}
+.gate h1{font-size:clamp(56px,15vw,96px);line-height:.9;margin-bottom:14px}
+.gate p{margin:0 0 22px}
+.gate input{width:100%;min-height:54px;border-radius:999px;border:1px solid rgba(255,255,255,.8);background:rgba(250,246,239,.95);color:var(--ink);font:400 17px var(--sans);padding:0 22px;text-align:center}
+.gate .btn{width:100%;margin-top:12px;min-height:54px;font-size:16px}
+.gate .msg{min-height:1.5em;margin:12px 0 0;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 main{animation:rise .5s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
-<body>
+<body class="locked">
 <header class="top">
   <a class="brand" href="#home">Cabo, Babes.</a>
   <nav class="nav-desk" id="navDesk" aria-label="Main"></nav>
@@ -261,6 +273,17 @@ main{animation:rise .5s ease both}
   <div class="sheet-head"><span class="brand">Cabo, Babes.</span><button class="menu-btn" id="menuClose">Close</button></div>
   <nav id="navSheet"></nav>
   <div class="sheet-foot" id="sheetFoot"></div>
+</div>
+<div class="gate ph" id="gate" hidden>
+  <form id="gateForm" autocomplete="off">
+    <p class="eyebrow">Kirstin’s Bachelorette</p>
+    <h1>Cabo, <em>Babes.</em></h1>
+    <p>This site is just for our guests. Enter the password from your invite.</p>
+    <label for="gatePw" class="sr" style="position:absolute;left:-9999px">Password</label>
+    <input id="gatePw" type="password" placeholder="Password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <button class="btn terra" type="submit">Open the site</button>
+    <p class="msg" id="gateMsg" aria-live="polite"></p>
+  </form>
 </div>
 <main id="main"></main>
 <footer id="foot"></footer>
@@ -705,7 +728,23 @@ main.addEventListener('change', e => {
   const st = getPack(); if (b.checked) st[b.dataset.pk] = 1; else delete st[b.dataset.pk]; setPack(st); syncPack();
 });
 window.addEventListener('hashchange', route);
-route();
+
+/* ---------- password screen (keeps casual visitors out; not true security) ---------- */
+const PW = String(S.sitePassword || '').trim().toLowerCase();
+const GATE_KEY = 'cabo-babes-unlocked';
+const isUnlocked = () => { try { return localStorage.getItem(GATE_KEY) === PW; } catch (e) { return false; } };
+function openSite() { document.getElementById('gate').hidden = true; document.body.classList.remove('locked'); route(); }
+if (!PW || isUnlocked()) openSite();
+else {
+  const gate = document.getElementById('gate');
+  gate.style.cssText = cssUrl(IMG.arch); gate.hidden = false; document.body.classList.add('locked');
+  document.getElementById('gateForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = document.getElementById('gatePw').value.trim().toLowerCase();
+    if (val === PW) { try { localStorage.setItem(GATE_KEY, PW); } catch (err) {} openSite(); }
+    else { document.getElementById('gateMsg').textContent = 'That’s not quite it — check your invite and try again.'; }
+  });
+}
 }
 </script>
 </body>
